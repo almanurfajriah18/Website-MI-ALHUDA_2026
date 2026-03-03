@@ -1,0 +1,311 @@
+<?php
+
+namespace App\Providers\Filament;
+
+use Filament\Http\Middleware\Authenticate;
+use Filament\Http\Middleware\AuthenticateSession;
+use Filament\Http\Middleware\DisableBladeIconComponents;
+use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
+use App\Filament\Pages\Dashboard;
+use Filament\Panel;
+use Filament\PanelProvider;
+use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
+use Illuminate\Support\HtmlString;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Session\Middleware\StartSession;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
+
+class AdminPanelProvider extends PanelProvider
+{
+    public function panel(Panel $panel): Panel
+    {
+        return $panel
+            ->default()
+            ->id('admin')
+            ->path('admin')
+            ->login(\App\Filament\Pages\Auth\Login::class)
+            ->passwordReset()
+
+            // Warna utama panel
+            ->colors([
+                'primary' => Color::Green,
+                'success' => Color::Green,
+                'warning' => Color::Green,
+            ])
+
+            // Lebarkan konten panel
+            ->maxContentWidth(Width::Full)
+
+            // Logo
+            ->brandLogo(asset('img/logo.png'))
+            ->brandLogoHeight('3rem') // atur tinggi logo
+
+            // Nama di samping logo
+            ->brandName("MI AL-HUDA\nCITATAH")
+
+            // Favicon
+            ->favicon(asset('img/logosaja.png'))
+
+            // Discover Resources, Pages, Widgets
+            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
+            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
+            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
+
+            // Halaman dashboard
+            ->pages([
+                Dashboard::class,
+            ])
+
+            // Widgets
+            ->widgets([])
+
+            // Middleware
+            ->middleware([
+                EncryptCookies::class,
+                AddQueuedCookiesToResponse::class,
+                StartSession::class,
+                AuthenticateSession::class,
+                ShareErrorsFromSession::class,
+                VerifyCsrfToken::class,
+                SubstituteBindings::class,
+                DisableBladeIconComponents::class,
+                DispatchServingFilamentEvent::class,
+            ])
+
+            // Middleware Auth
+            ->authMiddleware([
+                Authenticate::class,
+            ])
+
+            // Navigation Groups
+            ->navigationGroups([
+                NavigationGroup::make()->label('ProfileSekolah'),
+                NavigationGroup::make()->label('ProfileGuru'),
+                NavigationGroup::make()->label('Kegiatan'),
+                NavigationGroup::make()->label('Berita'),
+                NavigationGroup::make()->label('PPDB'),
+                NavigationGroup::make()->label(label: 'Default'),
+            ])
+            ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE, fn () => new HtmlString('
+                <div class="admin-topbar-meta">
+                    <div class="admin-topbar-date">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 3v3M16 3v3M3 10h18M5 6h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>' . now()->locale('id')->translatedFormat('l, d F Y') . '</span>
+                    </div>
+                </div>
+            '))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('
+                <style>
+                    :root {
+                        --admin-card-bg: #ffffff;
+                        --admin-card-border: rgba(15, 23, 42, 0.08);
+                        --admin-card-text: #0f172a;
+                        --admin-muted: #6b7280;
+                        --admin-pill-bg: #f9fafb;
+                        --admin-surface: #ffffff;
+                        --admin-surface-2: #f8fafc;
+                        --admin-line: #e2e8f0;
+                        --admin-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+                        --admin-accent: #15803d;
+                    }
+                    html.dark {
+                        --admin-card-bg: #0f172a;
+                        --admin-card-border: rgba(148, 163, 184, 0.22);
+                        --admin-card-text: #e5e7eb;
+                        --admin-muted: #9ca3af;
+                        --admin-pill-bg: rgba(148, 163, 184, 0.16);
+                        --admin-surface: #0b0f15;
+                        --admin-surface-2: #111827;
+                        --admin-line: #1f2937;
+                        --admin-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+                        --admin-accent: #4ade80;
+                    }
+
+                    html.dark .admin-card {
+                        background: var(--admin-card-bg) !important;
+                        border-color: var(--admin-card-border) !important;
+                        color: var(--admin-card-text) !important;
+                    }
+
+                    html.dark .fi-topbar-ctn {
+                        border-bottom: 1px solid var(--admin-line);
+                        box-shadow: none;
+                    }
+
+                    html.dark .fi-topbar {
+                        background: var(--admin-surface);
+                    }
+
+                    html.dark .fi-user-menu-trigger {
+                        background: var(--admin-surface-2);
+                        border-color: var(--admin-line);
+                        box-shadow: none;
+                    }
+
+                    html.dark .admin-topbar-date {
+                        background: var(--admin-surface-2);
+                        border-color: var(--admin-line);
+                        color: var(--admin-card-text);
+                    }
+
+                    html.dark .admin-topbar-date svg {
+                        color: var(--admin-accent);
+                    }
+
+                    html.dark .fi-topbar-user-dropdown .fi-dropdown-panel {
+                        background: var(--admin-surface);
+                        border: 1px solid var(--admin-line);
+                        box-shadow: var(--admin-shadow);
+                    }
+
+                    html.dark .fi-topbar-user-dropdown .fi-dropdown-header {
+                        background: var(--admin-surface-2);
+                        color: var(--admin-card-text);
+                    }
+
+                    html.dark .fi-topbar-user-dropdown .fi-dropdown-item:hover {
+                        background: rgba(148, 163, 184, 0.12);
+                    }
+
+                    .fi-simple-layout {
+                        min-height: 100vh;
+                        background:
+                            linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.2)),
+                            url("' . asset('img/gedungsekolah.jpeg') . '") center/cover no-repeat fixed;
+                    }
+                    .fi-simple-main {
+                        background: rgba(255, 255, 255, 0.92);
+                        backdrop-filter: blur(2px);
+                        border-radius: 1rem;
+                    }
+                    .fi-main-ctn,
+                    .fi-page,
+                    .fi-page-content {
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        margin-inline: 0 !important;
+                    }
+                    .fi-topbar .fi-brand {
+                        color: #15803d;
+                        font-weight: 700;
+                        white-space: pre-line;
+                        line-height: 1.1;
+                    }
+                    .fi-main-ctn {
+                        padding-inline: calc(1rem + 2qw) !important;
+                    }
+                    .fi-page-content {
+                        padding-inline: calc(1rem + 2qw) !important;
+                    }
+                    .fi-form,
+                    .fi-section {
+                        max-width: 100% !important;
+                    }
+                    .fi-main {
+                        max-width: 100% !important;
+                        margin-left: 0 !important;
+                        margin-right: 0 !important;
+                        width: 100% !important;
+                    }
+                    .fi-topbar-user-dropdown .fi-dropdown-panel {
+                        border-radius: 16px;
+                        border: 1px solid rgba(15, 23, 42, 0.08);
+                        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+                        overflow: hidden;
+                    }
+                    .fi-topbar-user-dropdown .fi-dropdown-header {
+                        padding: 12px 16px;
+                        background: #ffffff;
+                        font-weight: 600;
+                        color: #1f2937;
+                    }
+                    .fi-topbar-user-dropdown .fi-dropdown-list {
+                        gap: 4px;
+                        padding: 8px;
+                    }
+                    .fi-topbar-user-dropdown .fi-dropdown-item {
+                        border-radius: 10px;
+                        padding: 10px 12px;
+                        transition: background-color 0.2s ease;
+                    }
+                    .fi-topbar-user-dropdown .fi-dropdown-item:hover {
+                        background: rgba(21, 128, 61, 0.08);
+                    }
+                    .fi-topbar-user-dropdown .fi-dropdown-item .fi-dropdown-item-label {
+                        font-weight: 600;
+                    }
+                    .fi-topbar-user-dropdown .fi-dropdown-item .fi-dropdown-item-icon {
+                        color: #15803d;
+                    }
+                    .fi-topbar-ctn {
+                        border-bottom: 1px solid #eef2f6;
+                        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+                    }
+                    .fi-topbar {
+                        padding: 12px 20px;
+                        background: #fff;
+                        gap: 16px;
+                    }
+                    .fi-topbar-end {
+                        align-items: center;
+                        gap: 12px;
+                    }
+                    .admin-topbar-meta {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-right: 4px;
+                    }
+                    .admin-topbar-date {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 12px;
+                        border-radius: 10px;
+                        background: #f8fafc;
+                        border: 1px solid #e2e8f0;
+                        font-weight: 600;
+                        color: #1f2937;
+                        font-size: 0.85rem;
+                    }
+                    .admin-topbar-date svg {
+                        width: 16px;
+                        height: 16px;
+                        color: #16a34a;
+                    }
+                    .fi-user-menu-trigger {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 999px;
+                        border: 1px solid #e2e8f0;
+                        padding: 0;
+                        background: #fff;
+                        box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+                    }
+                    .fi-user-avatar {
+                        width: 34px !important;
+                        height: 34px !important;
+                        font-weight: 700;
+                    }
+                    .fi-topbar-open-sidebar-btn,
+                    .fi-topbar-close-sidebar-btn {
+                        border-radius: 12px;
+                    }
+                </style>
+            '))
+            ;
+    }
+}
+
+
+
+
+
