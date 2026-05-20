@@ -1,1 +1,349 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+:root {
+    --admin-sidebar-bg: linear-gradient(110deg, #3c8c4a 0%, #4e9f57 55%, #3e7b48 100%);
+    --admin-sidebar-active-bg: rgba(255, 255, 255, 0.18);
+    --admin-sidebar-hover-bg: rgba(255, 255, 255, 0.12);
+    --admin-sidebar-text: #ffffff;
+    --admin-sidebar-muted: rgba(255, 255, 255, 0.82);
+    --admin-sidebar-border: rgba(255, 255, 255, 0.2);
+    --admin-sidebar-panel-bg: rgba(255, 255, 255, 0.12);
+    --admin-sidebar-logout-bg: rgba(255, 255, 255, 0.08);
+    --admin-sidebar-logout-text: #ffffff;
+}
+
+html.dark {
+    --admin-sidebar-bg: #171717;
+    --admin-sidebar-active-bg: transparent;
+    --admin-sidebar-hover-bg: rgba(177, 225, 202, 0.08);
+    --admin-sidebar-text: #e8f3ed;
+    --admin-sidebar-muted: #b7d8c8;
+    --admin-sidebar-border: rgba(255, 255, 255, 0.12);
+    --admin-sidebar-panel-bg: #1f1f1f;
+    --admin-sidebar-logout-bg: #252525;
+    --admin-sidebar-logout-text: #b7d8c8;
+}
+
+.fi-sidebar,
+.fi-body-has-topbar .fi-sidebar {
+    background: var(--admin-sidebar-bg) !important;
+}
+
+.fi-sidebar.fi-sidebar-open {
+    box-shadow: none !important;
+    --tw-ring-color: transparent !important;
+}
+
+.fi-sidebar-nav {
+    padding: 1rem 0.75rem 2rem !important;
+}
+
+.fi-sidebar-nav-groups {
+    gap: 1rem !important;
+    margin-inline: 0 !important;
+}
+
+.fi-sidebar-group {
+    gap: 0.35rem !important;
+}
+
+.fi-sidebar-group-btn,
+.fi-sidebar-item-btn,
+.fi-sidebar-group-dropdown-trigger-btn,
+.fi-sidebar-database-notifications-btn {
+    min-height: 40px;
+    border-radius: 0.5rem !important;
+    padding: 0.625rem 0.75rem !important;
+}
+
+.fi-sidebar-group-label,
+.fi-sidebar-item-label,
+.fi-sidebar-database-notifications-btn-label {
+    color: var(--admin-sidebar-text) !important;
+    font-weight: 600 !important;
+}
+
+.fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-group-btn .fi-icon,
+.fi-sidebar-group-dropdown-trigger-btn .fi-icon,
+.fi-sidebar-database-notifications-btn > .fi-icon {
+    color: var(--admin-sidebar-text) !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn {
+    background: var(--admin-sidebar-active-bg) !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-icon {
+    color: var(--admin-sidebar-text) !important;
+}
+
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible,
+.fi-sidebar-group-dropdown-trigger-btn:hover,
+.fi-sidebar-group-dropdown-trigger-btn:focus-visible,
+.fi-sidebar-database-notifications-btn:hover,
+.fi-sidebar-database-notifications-btn:focus-visible {
+    background: var(--admin-sidebar-hover-bg) !important;
+}
+
+.fi-sidebar-item-grouped-border-part,
+.fi-sidebar-item.fi-active .fi-sidebar-item-grouped-border-part {
+    background: var(--admin-sidebar-text) !important;
+}
+
+.fi-sidebar-item-grouped-border-part-not-first,
+.fi-sidebar-item-grouped-border-part-not-last {
+    background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.fi-sidebar-header {
+    background: var(--admin-sidebar-bg) !important;
+}
+
+.fi-sidebar .fi-logo,
+.fi-sidebar .fi-brand {
+    color: var(--admin-sidebar-text) !important;
+}
+
+.fi-sidebar-close-sidebar-btn,
+.fi-sidebar-close-collapse-sidebar-btn,
+.fi-sidebar-open-collapse-sidebar-btn {
+    color: var(--admin-sidebar-text) !important;
+}
+
+html.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+html.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+html.dark .fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+html.dark .fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-icon {
+    color: var(--admin-sidebar-muted) !important;
+}
+
+.admin-sidebar-account {
+    margin: 1rem 0.8rem 0.85rem;
+    color: var(--admin-sidebar-text);
+    display: grid;
+    gap: 0.55rem;
+}
+
+.admin-sidebar-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 64px;
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar-profile-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.45rem;
+    height: 2.45rem;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.admin-sidebar-profile-text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.admin-sidebar-profile-name,
+.admin-sidebar-profile-email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-sidebar-profile-name {
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.admin-sidebar-profile-email {
+    margin-top: 0.1rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.admin-sidebar-profile-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.86);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar-profile-toggle:hover,
+.admin-sidebar-profile-toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.admin-sidebar-profile-chevron {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.admin-sidebar-profile-toggle:not(.is-open) .admin-sidebar-profile-chevron {
+    transform: rotate(-90deg);
+}
+
+.admin-sidebar-control-card {
+    overflow: hidden;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+html.dark .admin-sidebar-control-card {
+    background: #f8faf8;
+}
+
+.admin-sidebar-control-card > button,
+.admin-sidebar-logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 54px;
+    color: #3d6f4d;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.86rem;
+    font-weight: 800;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar-control-card > button + button,
+.admin-sidebar-logout {
+    border-top: 1px solid #e5e7eb;
+}
+
+.admin-sidebar-control-card > button:hover,
+.admin-sidebar-control-card > button:focus-visible {
+    background: #eef7f0;
+}
+
+.admin-sidebar-control-card svg,
+.admin-sidebar-logout-button svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: 0 0 auto;
+}
+
+.admin-sidebar-control-card > button > span:not(.admin-sidebar-switch),
+.admin-sidebar-logout-button > span {
+    flex: 1 1 auto;
+}
+
+.admin-sidebar-switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 2.2rem;
+    height: 1.25rem;
+    margin-left: auto;
+    border-radius: 999px;
+    background: #d1d5db;
+    box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.12);
+}
+
+.admin-sidebar-switch::after {
+    content: "";
+    position: absolute;
+    top: 0.17rem;
+    left: 0.18rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.admin-sidebar-control-card > button.is-active .admin-sidebar-switch {
+    background: #5d9965;
+}
+
+.admin-sidebar-control-card > button.is-active .admin-sidebar-switch::after {
+    transform: translateX(0.9rem);
+}
+
+.admin-sidebar-logout-button {
+    display: flex;
+    background: transparent;
+    color: #e05545;
+    letter-spacing: 0;
+    box-shadow: none;
+}
+
+.admin-sidebar-logout-button:hover,
+.admin-sidebar-logout-button:focus-visible {
+    background: #fff4f2;
+    color: #c93628;
+}
+
+html.dark .fi-simple-layout {
+    color-scheme: light;
+}
+
+html.dark .fi-simple-main {
+    background: rgba(255, 255, 255, 0.92) !important;
+    color: #111827 !important;
+}
+
+html.dark .fi-simple-main,
+html.dark .fi-simple-main .fi-logo,
+html.dark .fi-simple-main .fi-simple-header-heading,
+html.dark .fi-simple-main .fi-fo-field-wrp-label,
+html.dark .fi-simple-main .fi-checkbox-list-option-label,
+html.dark .fi-simple-main .fi-checkbox-input,
+html.dark .fi-simple-main .fi-link,
+html.dark .fi-simple-main label,
+html.dark .fi-simple-main span,
+html.dark .fi-simple-main p {
+    color: #1f2937 !important;
+}
+
+html.dark .fi-simple-main .fi-link {
+    color: #3f8f49 !important;
+}
+
+html.dark .fi-simple-main .fi-input-wrp,
+html.dark .fi-simple-main .fi-input,
+html.dark .fi-simple-main input {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+}
+
+html.dark .fi-simple-main .fi-input-wrp {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 0 0 1px #d1d5db !important;
+}
+
+html.dark .fi-simple-main .fi-checkbox-input {
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+}
+
+html.dark .fi-simple-main .fi-btn.fi-color-primary {
+    background: #63d77b !important;
+    color: #1f2937 !important;
+}

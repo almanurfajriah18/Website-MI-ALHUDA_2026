@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Tables;
 
 use Filament\Actions\EditAction;
 use Filament\Actions\DeleteAction;
+use Illuminate\Database\Eloquent\Model;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -30,7 +31,8 @@ class UsersTable
             ->filters([])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()
+                    ->using(fn (Model $record): bool => (bool) $record->forceDelete()),
             ]);
     }
 }

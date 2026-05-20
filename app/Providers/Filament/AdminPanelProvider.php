@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
                 'success' => Color::Green,
                 'warning' => Color::Green,
             ])
+            ->viteTheme('resources/css/filament/admin/theme.css')
 
             // Lebarkan konten panel
             ->maxContentWidth(Width::Full)
@@ -102,6 +103,57 @@ class AdminPanelProvider extends PanelProvider
                     </div>
                 </div>
             '))
+            ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, function () {
+                $user = filament()->auth()->user();
+                $name = $user ? filament()->getUserName($user) : 'Admin';
+                $email = $user?->email ?? '';
+                $initials = collect(explode(' ', trim($name)))
+                    ->filter()
+                    ->map(fn (string $part): string => strtoupper(substr($part, 0, 1)))
+                    ->take(2)
+                    ->implode('') ?: 'AD';
+
+                return new HtmlString('
+                    <div class="admin-sidebar-account" x-show="$store.sidebar.isOpen" x-data="{ controlsOpen: false, theme: localStorage.getItem(\'theme\') || \'' . filament()->getDefaultThemeMode()->value . '\' }" x-on:theme-changed.window="theme = $event.detail">
+                        <div class="admin-sidebar-profile-card">
+                            <div class="admin-sidebar-profile-avatar">' . e($initials) . '</div>
+                            <div class="admin-sidebar-profile-text">
+                                <div class="admin-sidebar-profile-name">' . e($name) . '</div>
+                                <div class="admin-sidebar-profile-email">' . e($email) . '</div>
+                            </div>
+                            <button type="button" class="admin-sidebar-profile-toggle" aria-label="Tampilkan menu akun" x-on:click="controlsOpen = ! controlsOpen" x-bind:aria-expanded="controlsOpen.toString()" x-bind:class="{ \'is-open\': controlsOpen }">
+                                <svg class="admin-sidebar-profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m8 10 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="admin-sidebar-control-card" x-cloak x-show="controlsOpen" x-transition>
+                            <button type="button" aria-label="Mode siang" x-on:click="theme = \'light\'; $dispatch(\'theme-changed\', theme)" x-bind:class="{ \'is-active\': theme === \'light\' }">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.64 5.64 4.22 4.22M19.78 19.78l-1.42-1.42M18.36 5.64l1.42-1.42M4.22 19.78l1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                                <span>Mode siang</span>
+                                <span class="admin-sidebar-switch" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" aria-label="Mode malam" x-on:click="theme = \'dark\'; $dispatch(\'theme-changed\', theme)" x-bind:class="{ \'is-active\': theme === \'dark\' }">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 7 7 0 1 0 20.5 15.5z" fill="currentColor"/></svg>
+                                <span>Mode malam</span>
+                                <span class="admin-sidebar-switch" aria-hidden="true"></span>
+                            </button>
+
+                            <form action="' . e(filament()->getLogoutUrl()) . '" method="post" class="admin-sidebar-logout">
+                                <input type="hidden" name="_token" value="' . csrf_token() . '">
+                                <button type="submit" class="admin-sidebar-logout-button">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M10 17l5-5-5-5M15 12H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                ');
+            })
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => new HtmlString('
                 <style>
                     :root {
@@ -282,17 +334,20 @@ class AdminPanelProvider extends PanelProvider
                         color: #16a34a;
                     }
                     .fi-user-menu-trigger {
-                        width: 40px;
-                        height: 40px;
+                        width: 48px;
+                        height: 48px;
                         border-radius: 999px;
-                        border: 1px solid #e2e8f0;
+                        border: 3px solid #e8f4ec;
                         padding: 0;
-                        background: #fff;
-                        box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+                        background: #d8f0df;
+                        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
                     }
                     .fi-user-avatar {
-                        width: 34px !important;
-                        height: 34px !important;
+                        width: 42px !important;
+                        height: 42px !important;
+                        background: #d8f0df !important;
+                        color: #14532d !important;
+                        font-size: 1rem !important;
                         font-weight: 700;
                     }
                     .fi-topbar-open-sidebar-btn,
@@ -304,8 +359,3 @@ class AdminPanelProvider extends PanelProvider
             ;
     }
 }
-
-
-
-
-

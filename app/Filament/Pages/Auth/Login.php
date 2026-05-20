@@ -28,6 +28,7 @@ class Login extends BaseLogin
         $authGuard = Filament::auth();
         $authProvider = $authGuard->getProvider();
         $credentials = $this->getCredentialsFromFormData($data);
+        $remember = (bool) ($data['remember'] ?? false);
 
         $user = $authProvider->retrieveByCredentials($credentials);
 
@@ -76,7 +77,7 @@ class Login extends BaseLogin
             }
 
             return $user->canAccessPanel(Filament::getCurrentOrDefaultPanel());
-        }, $data['remember'] ?? false)) {
+        }, $remember)) {
             $this->fireFailedEvent($authGuard, $user, $credentials);
             $this->throwInvalidCredentialsValidationException();
         }
